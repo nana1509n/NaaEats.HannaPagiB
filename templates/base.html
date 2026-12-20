@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NaaEats</title>
+<style>
+:root{--ink:#14142b;--a:#ff5a36;--b:#ff8a3d;--bg:#f7f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:2;background:#ffffffee;backdrop-filter:blur(10px);padding:12px 24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;box-shadow:0 1px 12px #0000000d}
+header b{font-size:24px;font-weight:900;color:var(--a);margin-right:auto}header a{color:var(--ink);text-decoration:none;font-weight:600}
+main{max-width:1040px;margin:auto;padding:24px}
+.hero{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;border-radius:28px;padding:36px;margin-bottom:22px}.hero h1{margin:0 0 6px;font-size:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 8px 28px #14142b12;margin-bottom:14px;overflow-x:auto}
+.menu{transition:transform .2s}.menu:hover{transform:translateY(-5px)}
+.foto{height:120px;border-radius:16px;background:#fff0ea;color:var(--a);display:grid;place-items:center;font-size:56px;font-weight:900}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #e4e4ee;border-radius:14px;font:inherit;background:#fbfbfd}
+input[type=checkbox]{width:auto}
+button{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;border:0;border-radius:99px;padding:11px 22px;font-weight:700;cursor:pointer;margin:4px 2px}
+.harga{color:var(--a);font-weight:800;font-size:20px}.flash{background:#fff1c7;padding:13px;border-radius:14px}
+.kecil{max-width:400px;margin:50px auto;padding:32px;text-align:center}
+</style></head><body>
+<header><b>NaaEats</b>
+{% if session.role %}<a href="/">Menu</a><a href="/pesanan">Pesanan</a><a href="/admin">Admin</a>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Keluar ({{ session.role }})</button></form>{% endif %}
+</header><main>
+{% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+{% block isi %}{% endblock %}
+</main></body></html>

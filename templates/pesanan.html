@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block isi %}
+<h2>Pesanan</h2>
+{% for p in data %}<div class="card"><b>Meja {{ p.meja }}</b>, {{ p.status }}<p>{{ p.isi }}</p><p class="harga">{{ p.total|rp }}</p>
+{% if session.role != "customer" %}<form method="post" action="/pesanan/{{ p.id }}"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+{% for s in ["Diproses","Selesai","Dibayar"] %}<button name="status" value="{{ s }}">{{ s }}</button>{% endfor %}</form>{% endif %}</div>
+{% else %}<p>Belum ada pesanan.</p>{% endfor %}
+{% endblock %}

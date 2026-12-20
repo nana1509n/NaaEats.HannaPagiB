@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block isi %}
+<form method="post" action="/pesan"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<div class="hero"><h1>Lapar? Pesan di NaaEats</h1>Pilih menu, isi nomor meja, tunggu di tempat.</div>
+<div class="grid">{% for m in menu %}<div class="card menu"><div class="foto">{{ m.nama[:1] }}</div><h3>{{ m.nama }}</h3><p>{{ m.deskripsi }}</p>
+<p class="harga">{{ m.harga|rp }}</p>
+{% if not m.tersedia %}<b>Habis</b>{% elif session.role == "customer" %}<input type="number" name="q{{ m.id }}" min="0" max="50" placeholder="Jumlah">{% endif %}
+</div>{% endfor %}</div>
+{% if session.role == "customer" %}<div class="card"><input type="number" name="meja" min="1" placeholder="Nomor meja" required><button>Pesan sekarang</button></div>{% endif %}
+</form>
+{% endblock %}

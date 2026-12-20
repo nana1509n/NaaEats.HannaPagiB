@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block isi %}
+<form method="post" class="card kecil"><h1>Halo!</h1><p>Masuk ke NaaEats</p>
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<input name="username" placeholder="Username" required>
+<input name="password" type="password" placeholder="Password" required>
+<button>Masuk</button></form>
+{% endblock %}

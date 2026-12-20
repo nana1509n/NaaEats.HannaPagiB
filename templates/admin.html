@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block isi %}
+<div class="card">Total pemasukan<div class="harga">{{ pemasukan|rp }}</div></div>
+<h2>Kelola menu</h2><div class="grid">
+{% for m in menu + [none] %}<form class="card" method="post" action="/admin/menu{% if m %}/{{ m.id }}{% endif %}">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<input name="nama" placeholder="Nama menu baru" value="{{ m.nama if m else '' }}">
+<input name="harga" type="number" placeholder="Harga" value="{{ m.harga if m else '' }}">
+<input name="deskripsi" placeholder="Deskripsi" value="{{ m.deskripsi if m else '' }}">
+<label><input type="checkbox" name="tersedia" {% if not m or m.tersedia %}checked{% endif %}> Tersedia</label><br>
+<button>{{ "Simpan" if m else "Tambah" }}</button>{% if m %}<button name="hapus" value="1">Hapus</button>{% endif %}</form>{% endfor %}
+</div>
+<h2>Log aktivitas</h2><div class="card">{% for l in logs %}<div>{{ l.waktu }} UTC, {{ l.user }}, {{ l.aksi }}</div>{% endfor %}</div>
+{% endblock %}
